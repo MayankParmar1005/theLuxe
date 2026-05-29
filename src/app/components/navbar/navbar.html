@@ -1,0 +1,109 @@
+<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out py-6" [ngClass]="{
+    'bg-luxury-black/95 backdrop-blur-xl border-b border-luxury-gold/10 py-4 shadow-2xl': isScrolled(),
+    'bg-transparent': !isScrolled()
+  }">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <a href="#" class="flex flex-col items-center group">
+            <span
+                class="text-2xl md:text-3xl font-playfair tracking-[0.2em] text-luxury-gold transition-colors duration-300 group-hover:text-luxury-beige uppercase">The
+                Luxe</span>
+            <span
+                class="text-[10px] md:text-xs tracking-[0.4em] text-luxury-beige/60 uppercase -mt-1 font-inter">Artistry
+                & Grace</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center space-x-12">
+            <a href="#services"
+                class="text-sm uppercase tracking-widest text-white/80 hover:text-luxury-gold transition-colors duration-300 font-inter">Services</a>
+            <a href="#lookbook"
+                class="text-sm uppercase tracking-widest text-white/80 hover:text-luxury-gold transition-colors duration-300 font-inter">Look
+                Book</a>
+            <a href="#stylists"
+                class="text-sm uppercase tracking-widest text-white/80 hover:text-luxury-gold transition-colors duration-300 font-inter">Stylists</a>
+            <a href="#contact"
+                class="text-sm uppercase tracking-widest text-white/80 hover:text-luxury-gold transition-colors duration-300 font-inter">Contact</a>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="hidden lg:flex items-center space-x-8">
+            <div class="flex items-center space-x-6 border-r border-luxury-gold/30 pr-8">
+                <a href="#" class="text-white/60 hover:text-luxury-gold transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="#" class="text-white/60 hover:text-luxury-gold transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+            <button
+                class="px-8 py-3 bg-luxury-gold hover:bg-luxury-gold-light text-luxury-black font-semibold text-xs tracking-[0.2em] uppercase transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(197,160,89,0.3)]">
+                Book Now
+            </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button (click)="toggleMenu()"
+            class="lg:hidden text-luxury-gold p-2 active:scale-90 transition-transform duration-300">
+            <svg *ngIf="!isMenuOpen()" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg *ngIf="isMenuOpen()" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-luxury-black z-40 transition-all duration-700 ease-in-out lg:hidden" [ngClass]="{
+      'opacity-100 visible translate-y-0': isMenuOpen(),
+      'opacity-0 invisible -translate-y-full': !isMenuOpen()
+    }">
+        <div class="h-full flex flex-col items-center justify-center space-y-12 px-10 text-center">
+            <a (click)="toggleMenu()" href="#services"
+                class="text-4xl font-playfair text-white hover:text-luxury-gold transition-colors tracking-widest italic">Services</a>
+            <a (click)="toggleMenu()" href="#lookbook"
+                class="text-4xl font-playfair text-white hover:text-luxury-gold transition-colors tracking-widest italic">Look
+                Book</a>
+            <a (click)="toggleMenu()" href="#stylists"
+                class="text-4xl font-playfair text-white hover:text-luxury-gold transition-colors tracking-widest italic">Stylists</a>
+            <a (click)="toggleMenu()" href="#contact"
+                class="text-4xl font-playfair text-white hover:text-luxury-gold transition-colors tracking-widest italic">Contact</a>
+
+            <div class="pt-10 flex space-x-10">
+                <a href="#" class="text-luxury-gold hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="#" class="text-luxury-gold hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <button (click)="toggleMenu()"
+                class="w-full max-w-sm py-5 bg-luxury-gold text-luxury-black font-bold uppercase tracking-[0.3em] text-sm mt-10">
+                Book Appointment
+            </button>
+        </div>
+    </div>
+</nav>

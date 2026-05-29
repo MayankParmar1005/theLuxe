@@ -1,0 +1,59 @@
+<section class="relative h-[110vh] w-full overflow-hidden flex items-center justify-center bg-luxury-black">
+    <!-- Cinematic Background -->
+    <div #bgImage class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-b from-luxury-black/60 via-transparent to-luxury-black z-10"></div>
+        <img src="assets/images/hero_bg.png" alt="Luxury Salon"
+            class="w-full h-full object-cover object-center scale-105">
+    </div>
+
+    <!-- Hero Content -->
+    <div #heroContent class="relative z-20 text-center max-w-5xl px-6">
+        <div class="mb-6 overflow-hidden">
+            <span
+                class="reveal block text-luxury-gold uppercase tracking-[0.6em] text-sm md:text-base font-inter font-light">
+                A Paradigm of Sophistication
+            </span>
+        </div>
+
+        <div class="mb-8 overflow-hidden">
+            <h1
+                class="reveal text-5xl md:text-8xl lg:text-9xl font-playfair text-white leading-tight italic tracking-tight">
+                Beauty <span class="text-luxury-gold">Redefined</span>
+            </h1>
+        </div>
+
+        <div class="mb-12 overflow-hidden flex justify-center">
+            <p
+                class="reveal text-lg md:text-xl text-luxury-beige/70 font-inter font-light max-w-2xl leading-relaxed tracking-wider">
+                Luxury hair artistry, beauty transformation, and premium self-care experience tailored for the modern
+                muse.
+            </p>
+        </div>
+
+        <div class="reveal flex flex-col md:flex-row items-center justify-center gap-6">
+            <button
+                class="group relative px-10 py-5 bg-luxury-gold text-luxury-black font-bold uppercase tracking-[0.3em] text-xs transition-all duration-500 hover:shadow-[0_0_30px_rgba(197,160,89,0.4)] hover:scale-105">
+                Book Appointment
+                <span
+                    class="absolute inset-0 border border-luxury-gold scale-105 opacity-0 group-hover:opacity-100 transition-all duration-500"></span>
+            </button>
+
+            <button
+                class="group px-10 py-5 border border-white/20 text-white font-bold uppercase tracking-[0.3em] text-xs hover:border-luxury-gold transition-all duration-500 flex items-center gap-4">
+                Explore Looks
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="group-hover:translate-x-1 transition-transform">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+        <span class="text-[10px] uppercase tracking-[0.4em] text-white/40 mb-4 font-inter">Scroll to Discover</span>
+        <div class="w-[1px] h-20 bg-gradient-to-b from-luxury-gold to-transparent"></div>
+    </div>
+</section>

@@ -1,0 +1,70 @@
+<section class="bg-luxury-black py-32 overflow-hidden border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Section Header -->
+        <div class="text-center mb-24 max-w-3xl mx-auto">
+            <span class="text-luxury-gold uppercase tracking-[0.6em] text-xs font-inter mb-6 block">The Art of
+                Change</span>
+            <h2 class="text-5xl md:text-7xl font-playfair text-white mb-8">
+                Luxe <span class="italic text-luxury-gold">Transformations</span>
+            </h2>
+            <p class="text-white/50 font-inter text-sm md:text-base leading-relaxed tracking-widest uppercase">
+                Behold the cinematic evolution of beauty. Slide to reveal the transformation.
+            </p>
+        </div>
+
+        <!-- Transformation Slider Container -->
+        <div class="relative max-w-5xl mx-auto aspect-[16/9] overflow-hidden group shadow-2xl border border-white/5">
+
+            <!-- After Image (Background) -->
+            <div class="absolute inset-0">
+                <img src="assets/images/transform_after.png" alt="After" class="w-full h-full object-cover">
+                <!-- Title Overlay After -->
+                <div class="absolute bottom-10 right-10 z-10">
+                    <span class="text-white font-playfair text-4xl italic tracking-widest drop-shadow-lg">After</span>
+                </div>
+            </div>
+
+            <!-- Before Image (Clipped) -->
+            <div class="absolute inset-0 z-10" [style.clip-path]="'inset(0 ' + (100 - sliderValue()) + '% 0 0)'">
+                <img src="assets/images/transform_before.png" alt="Before"
+                    class="w-full h-full object-cover grayscale-[30%]">
+                <!-- Title Overlay Before -->
+                <div class="absolute bottom-10 left-10">
+                    <span class="text-white font-playfair text-4xl italic tracking-widest drop-shadow-lg">Before</span>
+                </div>
+            </div>
+
+            <!-- Slider Handle -->
+            <div class="absolute top-0 bottom-0 z-20 w-[2px] bg-luxury-gold cursor-ew-resize"
+                [style.left]="sliderValue() + '%'">
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-luxury-black border-2 border-luxury-gold rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(197,160,89,0.5)] group-active:scale-110 transition-transform duration-300">
+                    <div class="flex gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Range (Invisible but functional) -->
+            <input type="range" min="0" max="100" [value]="sliderValue()" (input)="onSliderInput($event)"
+                class="absolute inset-0 z-30 opacity-0 cursor-ew-resize w-full h-full">
+
+        </div>
+
+        <!-- Transformation Labels -->
+        <div
+            class="flex justify-between max-w-5xl mx-auto mt-12 text-white/30 font-inter text-[10px] uppercase tracking-[0.4em]">
+            <span>Drag to reveal Artistry</span>
+            <span>Radiance Redefined</span>
+        </div>
+
+    </div>
+</section>

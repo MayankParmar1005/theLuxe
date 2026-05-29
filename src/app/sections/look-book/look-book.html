@@ -1,0 +1,64 @@
+<section class="bg-luxury-black py-32 overflow-hidden">
+    <div class="max-w-[1600px] mx-auto px-6">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row items-baseline justify-between mb-20">
+            <div class="max-w-2xl">
+                <span class="text-luxury-gold uppercase tracking-[0.6em] text-xs font-inter mb-6 block">Visual
+                    Narrative</span>
+                <h2 class="text-6xl md:text-8xl font-playfair text-white tracking-tighter italic">Look <span
+                        class="not-italic text-luxury-gold">Book</span></h2>
+            </div>
+            <div class="text-white/30 font-inter text-xs tracking-[0.4em] uppercase mt-4 md:mt-0">
+                Issue Nº 01 — Modern Artistry
+            </div>
+        </div>
+
+        <!-- Masonry-style Grid -->
+        <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
+
+            <div *ngFor="let look of looks"
+                class="relative group overflow-hidden break-inside-avoid bg-luxury-matte cursor-pointer">
+                <!-- Image with Hover Scale -->
+                <img [src]="look.image" [alt]="look.title"
+                    class="w-full h-auto object-cover transition-transform duration-1000 ease-out group-hover:scale-110 brightness-90 group-hover:brightness-100">
+
+                <!-- Luxury Overlay -->
+                <div
+                    class="absolute inset-0 bg-luxury-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-between p-8 border border-luxury-gold/0 group-hover:border-luxury-gold/20 m-4">
+                    <div class="flex justify-between items-start">
+                        <span class="text-[10px] uppercase tracking-[0.3em] text-luxury-gold font-inter">Vol.
+                            2026</span>
+                        <div class="w-8 h-[1px] bg-luxury-gold mt-2"></div>
+                    </div>
+
+                    <div class="translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
+                        <span class="text-white/60 text-[10px] uppercase tracking-[0.4em] font-inter mb-2 block">{{
+                            look.category }}</span>
+                        <h4 class="text-white text-2xl font-playfair italic leading-tight">{{ look.title }}</h4>
+                    </div>
+                </div>
+
+                <!-- Pinterest-like Corner Hint -->
+                <div
+                    class="absolute top-6 right-6 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="#C5A059" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="mt-20 text-center">
+            <button
+                class="px-12 py-5 border border-luxury-gold/30 text-luxury-gold hover:bg-luxury-gold hover:text-luxury-black transition-all duration-500 uppercase tracking-[0.4em] text-xs font-bold">
+                View Full Gallery
+            </button>
+        </div>
+
+    </div>
+</section>
